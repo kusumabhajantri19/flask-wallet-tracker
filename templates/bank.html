@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.app {
+    max-width: 400px;
+    margin: auto;
+    padding-bottom: 90px;
+    font-family: Arial, sans-serif;
+}
+.page-title {
+    background: #5f259f;
+    color: white;
+    padding: 16px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+.card {
+    background: white;
+    margin: 20px 12px;
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.tx {
+    margin-bottom: 10px;
+}
+.tx div {
+    display: block;
+    padding: 14px;
+    background: #f9f9ff;
+    border-radius: 12px;
+    color: #333;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.tx div:hover {
+    background: #ede7ff;
+    transform: translateY(-1px);
+}
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 420px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+.nav-item {
+    text-align: center;
+    color: #555;
+    text-decoration: none;
+}
+.nav-item.active {
+    color: #5f259f;
+    font-weight: bold;
+}
+.nav-item.scan {
+    background: #5f259f;
+    color: white;
+    padding: 12px 14px;
+    border-radius: 50%;
+    margin-top: -25px;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="page-title">Send Money to Bank</div>
+  <div class="card">
+    {% for b in banks %}
+      <div class="tx">
+        <div>{{ b }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <a href="/dashboard" class="nav-item">🏠<br><small>Home</small></a>
+  <a href="/scan" class="nav-item scan">📷</a>
+  <a href="/person-history" class="nav-item active">📊<br><small>History</small></a>
+</div>
+
+</body>
+</html>

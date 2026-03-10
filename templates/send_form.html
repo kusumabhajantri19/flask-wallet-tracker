@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+
+<style>
+/* ---------- Layout ---------- */
+.app {
+    max-width: 400px;
+    margin: auto;
+    padding-bottom: 40px;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+/* ---------- Header ---------- */
+.header {
+    background: #5f259f;
+    color: white;
+    padding: 16px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ---------- Card ---------- */
+.card {
+    background: white;
+    margin: 20px 12px;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ---------- Recipient ---------- */
+.recipient {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    background: #ede7ff;
+    color: #5f259f;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 12px;
+}
+
+.recipient-name {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* ---------- Inputs ---------- */
+.amount-input {
+    font-size: 28px;
+    text-align: center;
+    border: none;
+    border-bottom: 2px solid #ddd;
+    padding: 12px;
+    width: 100%;
+    outline: none;
+}
+
+.amount-input:focus {
+    border-color: #5f259f;
+}
+
+.pin-input {
+    margin-top: 18px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* ---------- Buttons ---------- */
+.pay-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    background: #5f259f;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.pay-btn:hover {
+    background: #4a1f80;
+}
+
+.back-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: #f1f1f1;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ---------- Balance ---------- */
+.balance {
+    margin-top: 14px;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div class="header">Send Money</div>
+
+  <div class="card">
+
+    <!-- Recipient -->
+    <div class="recipient">
+        <div class="avatar">{{ recipient[0]|upper }}</div>
+        <div class="recipient-name">{{ recipient }}</div>
+    </div>
+
+    <!-- Form -->
+    <form action="/send" method="POST" autocomplete="off">
+        <input type="hidden" name="to" value="{{ recipient }}">
+
+        <input
+            type="number"
+            name="amount"
+            class="amount-input"
+            placeholder="₹ 0"
+            min="1"
+            required
+            autocomplete="off"
+        >
+
+        <input
+            type="password"
+            name="pin"
+            class="pin-input"
+            placeholder="Enter PIN"
+            required
+            autocomplete="new-password"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+        >
+
+        <button type="submit" class="pay-btn">Pay</button>
+    </form>
+
+    <div class="balance">
+        Available Balance: ₹ {{ current_balance }}
+    </div>
+
+    <!-- Back -->
+    <form action="/mobile" method="GET">
+        <button type="submit" class="back-btn">← Back</button>
+    </form>
+
+  </div>
+</div>
+
+</body>
+</html>

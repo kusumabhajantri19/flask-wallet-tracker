@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="top">Transaction Details: {{ name }}</div>
+
+  <div class="card">
+    <div class="tx">
+      <span>Total Sent</span>
+      <span>₹ {{ total_sent }}</span>
+    </div>
+
+    <div class="tx">
+      <span>Total Received</span>
+      <span>₹ {{ total_received }}</span>
+    </div>
+
+    <div class="tx">
+      <span>Your Current Balance</span>
+      <span>₹ {{ current_balance }}</span>
+    </div>
+  </div>
+
+  {% if transactions %}
+    {% for t in transactions %}
+    <div class="card">
+      <div class="tx">
+        <span>From</span>
+        <span>{{ t.sender_name }}</span>
+      </div>
+      <div class="tx">
+        <span>To</span>
+        <span>{{ t.receiver_name }}</span>
+      </div>
+      <div class="tx">
+        <span>Amount</span>
+        <span>₹ {{ t.amount }}</span>
+      </div>
+      <div class="tx">
+        <span>Balance Before Transaction</span>
+        <span>₹ {{ t.balance_before }}</span>
+      </div>
+      <div class="tx">
+        <span>Balance After Transaction</span>
+        <span>₹ {{ t.balance_after }}</span>
+      </div>
+      <div class="tx">
+        <span>Time</span>
+        <span>{{ t.timestamp.strftime("%d %b %Y %H:%M") }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="card">No transactions yet with {{ name }}</div>
+  {% endif %}
+
+  <form action="/person-history" method="GET">
+    <button type="submit" class="back-btn">← Back</button>
+  </form>
+</div>
+
+<div class="bottom-nav">
+  <a href="/dashboard" class="nav-item">🏠<small>Home</small></a>
+  <a href="/scan" class="nav-item scan">📷</a>
+  <a href="/person-history" class="nav-item active">📊<small>History</small></a>
+</div>
+
+</body>
+</html>

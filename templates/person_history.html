@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.person-item, .tx-card {
+    padding: 20px;             /* bigger padding */
+    margin: 15px;               /* more spacing between cards */
+    border-radius: 12px;        /* slightly bigger rounding */
+    background-color: #f7f7f7;
+    transition: 0.3s;
+    font-size: 18px;            /* larger text */
+}
+.person-item:hover, .tx-card:hover {
+    background-color: #e0f0ff;
+    cursor: pointer;
+}
+.tx span {
+    display: inline-block;
+    min-width: 150px;           /* align labels nicely */
+    font-weight: 500;
+}
+.back-btn {
+    margin: 15px;
+    padding: 10px 20px;         /* bigger button */
+    border-radius: 10px;
+    background-color: #f0f0f0;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+.back-btn:hover {
+    background-color: #e0e0e0;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  {% if persons %}
+    <div class="top">Person-wise History</div>
+    {% for person in persons %}
+      <a href="/person-history/{{ person }}">
+        <div class="card person-item">{{ person }}</div>
+      </a>
+    {% endfor %}
+    {% if persons|length == 0 %}
+      <div class="card">No transactions yet</div>
+    {% endif %}
+  {% elif transactions %}
+    <div class="top">Transactions with {{ name }}</div>
+
+    <div class="card">
+      <div class="tx">
+        <span>Total Sent</span>
+        <span>₹ {{ total_sent }}</span>
+      </div>
+      <div class="tx">
+        <span>Your Current Balance</span>
+        <span>₹ {{ current_balance }}</span>
+      </div>
+    </div>
+
+    {% for t in transactions %}
+      <div class="card tx-card">
+        <div class="tx"><span>From</span> <span>{{ t.sender_name }}</span></div>
+        <div class="tx"><span>To</span> <span>{{ t.receiver_name }}</span></div>
+        <div class="tx"><span>Amount</span> <span>₹ {{ t.amount }}</span></div>
+        <div class="tx"><span>Balance Before</span> <span>₹ {{ t.balance_before }}</span></div>
+        <div class="tx"><span>Balance After</span> <span>₹ {{ t.balance_after }}</span></div>
+        <div class="tx"><span>Time</span> <span>{{ t.timestamp.strftime("%d %b %Y %H:%M") }}</span></div>
+      </div>
+    {% endfor %}
+
+    <form action="/person-history" method="GET">
+      <button type="submit" class="back-btn">← Back</button>
+    </form>
+  {% else %}
+    <div class="card">No transactions yet</div>
+  {% endif %}
+</div>
+
+<div class="bottom-nav">
+  <a href="/dashboard" class="nav-item">🏠<small>Home</small></a>
+  <a href="/scan" class="nav-item scan">📷</a>
+  <a href="/person-history" class="nav-item active">📊<small>History</small></a>
+</div>
+
+</body>
+</html>

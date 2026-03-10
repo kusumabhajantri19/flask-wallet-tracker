@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+<script>
+function startUndoTimer(txId) {
+  const undoDiv = document.getElementById(`undo-${txId}`);
+  const statusDiv = document.getElementById(`status-${txId}`);
+
+  if (!undoDiv) return;
+
+  // Show undo initially
+  undoDiv.style.display = 'block';
+  statusDiv.style.display = 'none';
+  undoDiv.dataset.undone = "false";
+
+  // After 5 seconds hide undo and update status
+  setTimeout(() => {
+    undoDiv.style.display = 'none';
+    if (undoDiv.dataset.undone === "true") {
+      statusDiv.innerText = "Your transaction is undone";
+    } else {
+      statusDiv.innerText = "Undo time over — Payment completed";
+    }
+    statusDiv.style.display = 'block';
+  }, 5000);
+}
+
+function markUndone(txId) {
+  const undoDiv = document.getElementById(`undo-${txId}`);
+  undoDiv.dataset.undone = "true";
+}
+
+window.onload = function() {
+  // Only start undo timer for the latest pending transaction
+  const undoElements = document.querySelectorAll('[id^="undo-"]');
+  if(undoElements.length > 0){
+    const latestTx = undoElements[0]; // First one is latest due to backend ordering
+    const txId = latestTx.getAttribute("data-txid");
+    startUndoTimer(txId);
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="app">
+  <div class="top">
+    Hi, {{ user }}
+    <a href="/logout" style="float:right; color:white; text-decoration:none;">Logout</a>
+  </div>
+
+  <div class="banner">
+    <h3>Clear Loan EMI on time</h3>
+    <button>Pay Now</button>
+  </div>
+
+  <div class="card">
+    <h4>Wallet Balance</h4>
+    <h2>₹ {{ balance }}</h2>
+  </div>
+
+  <div class="card">
+    <h4>Money Transfers</h4>
+    <div class="grid">
+      <a href="/mobile">📱 To Mobile</a>
+      <a href="/bank">🏦 To Bank</a>
+      <a href="/receive">⬇ Receive</a>
+      <a href="/balance">💰 Balance</a>
+    </div>
+  </div>
+
+  <div id="recent-transactions">
+  {% if recent %}
+    {% set latest_pending_shown = false %}
+    {% for t in recent %}
+    <div class="card tx-card" id="tx-card-{{ t.id }}">
+      <div class="tx">
+        <span>Paid to {{ t.receiver_name }}</span>
+        <span>₹ {{ t.amount }}</span>
+      </div>
+
+      {% if t.status == "pending" and not latest_pending_shown %}
+        <div id="undo-{{ t.id }}" data-txid="{{ t.id }}" style="display:none">
+          <small style="color:gray;">Processing… You can undo within 5 seconds</small>
+          <form method="POST" action="/undo/{{ t.id }}" onsubmit="markUndone({{ t.id }})">
+            <button style="background:#e0e0e0; color:#333;">Undo payment</button>
+          </form>
+        </div>
+        <div id="status-{{ t.id }}" style="color:gray; margin-top:5px; display:none;"></div>
+        {% set latest_pending_shown = true %}
+      {% else %}
+        <div id="status-{{ t.id }}" style="color:gray; margin-top:5px;">
+          {% if t.status == "completed" or (t.status == "pending" and latest_pending_shown) %}
+            Undo time over — Payment completed
+          {% elif t.status == "undone" %}
+            Your transaction is undone
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="card">
+      <div style="text-align:center; color:#777;">
+        <p style="margin:0; font-size:14px;">
+          You haven’t done any transactions yet
+        </p>
+        <small>
+          Once you make a payment, recent transactions will appear here
+        </small>
+      </div>
+    </div>
+  {% endif %}
+  </div>
+
+  <div class="card">
+    <div style="text-align:center;">
+      <img src="/static/phonepe_qr.png" alt="PhonePe QR" style="width:150px;">
+      <p style="margin-top:8px; font-size:13px; color:#777;">
+        Scan to pay
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <a href="/dashboard" class="nav-item active">
+    🏠 <small>Home</small>
+  </a>
+  <a href="/scan" class="nav-item scan">
+    📷
+  </a>
+  <a href="/person-history" class="nav-item">
+    📊 <small>History</small>
+  </a>
+</div>
+
+</body>
+</html>

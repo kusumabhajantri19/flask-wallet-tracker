@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app">
+
+<div class="top">Recent Transactions</div>
+
+<div class="card">
+{% if transactions %}
+  {% for t in transactions %}
+<div class="tx">
+  <span>{{ t.from }} → {{ t.to }}</span>
+
+  {% if t.from == session['user'] %}
+    <span style="color:red;">- ₹{{ t.amount }}</span>
+  {% else %}
+    <span style="color:green;">+ ₹{{ t.amount }}</span>
+  {% endif %}
+</div>
+
+  {% endfor %}
+{% else %}
+  <p>No recent transactions found.</p>
+{% endif %}
+</div>
+
+<div class="bottom-nav">
+  <a href="/dashboard" class="nav-item">🏠<small>Home</small></a>
+  <a href="/scan" class="nav-item scan">📷</a>
+  <a href="/person-history" class="nav-item active">📊<small>History</small></a>
+</div>
+
+</div>
+</body>
+</html>

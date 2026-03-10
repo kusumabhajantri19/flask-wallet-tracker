@@ -1,0 +1,23 @@
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# Flask database
+instance/
+wallet.db
+
+# Helper scripts
+clear_transactions.py
+create_demo_users.py
+set_balances.py
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Future secrets
+.env

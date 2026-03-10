@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan & Pay</title>
+    <style>
+        body {
+            margin: 0;
+            background: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+
+        .scanner-wrapper {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Scanner box */
+        .scanner-box {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: transparent; /* show camera */
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Blue corner lines */
+        .corner {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            z-index: 2;
+        }
+
+        .top-left { top: 0; left: 0; border-top: 3px solid #007bff; border-left: 3px solid #007bff; }
+        .top-right { top: 0; right: 0; border-top: 3px solid #007bff; border-right: 3px solid #007bff; }
+        .bottom-left { bottom: 0; left: 0; border-bottom: 3px solid #007bff; border-left: 3px solid #007bff; }
+        .bottom-right { bottom: 0; right: 0; border-bottom: 3px solid #007bff; border-right: 3px solid #007bff; }
+
+        /* Scan line animation */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, #007bff, transparent);
+            animation: scan 2s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes scan { 0% { top:0; } 50% { top:100%; } 100% { top:0; } }
+
+        .text { margin-top: 20px; color: #555; }
+
+        /* Receiver buttons */
+        .receiver-btn {
+            margin: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 1px solid #007bff;
+            border-radius: 8px;
+            background: #fff;
+            color: #007bff;
+        }
+        .receiver-btn:hover { background: #007bff; color: #fff; }
+    </style>
+</head>
+<body>
+
+<h2>Scan & Pay</h2>
+
+<div class="scanner-wrapper">
+    <div class="scanner-box">
+        <video id="video" autoplay playsinline></video>
+        <div class="corner top-left"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-left"></div>
+        <div class="corner bottom-right"></div>
+        <div class="scan-line"></div>
+    </div>
+</div>
+
+<div class="text">Align QR within the frame</div>
+
+<div style="margin-top:20px;">
+    <p>Select a user to send money:</p>
+    {% for r in receivers %}
+        <a href="/send/{{ r }}">
+            <button class="receiver-btn">{{ r }}</button>
+        </a>
+    {% endfor %}
+</div>
+
+<script>
+const video = document.getElementById("video");
+
+// Access camera
+navigator.mediaDevices.getUserMedia({
+    video: { facingMode: { ideal: "environment" } } // back camera if mobile
+})
+.then(stream => { video.srcObject = stream; })
+.catch(err => {
+    alert("Please allow camera permission and run on a local server (http://localhost).");
+    console.error(err);
+});
+</script>
+
+</body>
+</html>
