@@ -1,67 +1,80 @@
-Flask Wallet Tracker
 
-A digital wallet web application built using Flask that allows users to send and receive money, track wallet balances, undo recent transactions, and view transaction history.
-The application stores user and transaction data using SQLite.
+# Flask Wallet Tracker
 
-Tech Stack: Python, Flask, SQLite, HTML, CSS, JavaScript
+A Flask-based digital wallet web application that allows users to securely send and receive money, manage wallet balances, undo recent transactions, and track transaction history.
+The application stores data using SQLite and secures user authentication using hashed PINs.
 
-Features
+---
 
-User login with secure hashed PIN authentication
+## Tech Stack
 
-Send money to other users
+Python, Flask, SQLite, HTML, CSS, JavaScript
 
-Receive money
+---
 
-Undo recent transactions
+## Features
 
-Dashboard showing wallet balance
+* User login with secure hashed PIN authentication
+* Send money to other users
+* Receive money
+* Undo recent transactions
+* Dashboard showing wallet balance
+* Transaction history
+* Person-wise transaction history
+* Send money to bank accounts
 
-Transaction history
+---
 
-Person-wise transaction history
+## Technologies Used
 
-Send money to bank accounts
+* Python
+* Flask
+* SQLAlchemy (Database ORM)
+* SQLite
+* HTML
+* CSS
+* JavaScript
+* PIN hashing using Werkzeug
 
-Technologies Used
+---
 
-Python
+## Run the Project
 
-Flask
+### Clone the repository
 
-SQLAlchemy (database ORM)
+```
+git clone https://github.com/kusumabhajantri19/flask-wallet-tracker.git
+```
 
-SQLite
+### Go to the project folder
 
-HTML
-
-CSS
-
-JavaScript
-
-PIN hashing using Werkzeug
-
-Run the Project
-
-Clone the repository
-
-git clone https://github.com/YOUR_GITHUB_USERNAME/flask-wallet-tracker.git
-
-Go to the project folder
-
+```
 cd flask-wallet-tracker
+```
 
-Install dependencies
+### Install dependencies
 
+```
 pip install -r requirements.txt
+```
 
-Run the application
+### Run the application
 
+```
 python app.py
+```
 
-Open in browser
+### Open in browser
 
+```
 http://127.0.0.1:5000
-Author
+```
+
+---
+
+## Author
 
 Built as a learning project using Flask.
+
+
+
